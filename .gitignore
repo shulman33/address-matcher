@@ -1,0 +1,14 @@
+bazel-*
+target/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+.DS_Store
+fixtures/benchmark.json
+bench/results/
+
+# Personal context, not for public repo
+Samuel_Shulman_Resume.pdf
+job-posting.md

@@ -1,0 +1,15 @@
+load("@rules_python//python:defs.bzl", "py_binary", "py_test")
+
+py_binary(
+    name = "server",
+    srcs = ["main.py"],
+    main = "main.py",
+    visibility = ["//visibility:public"],
+)
+
+py_test(
+    name = "matcher_test",
+    srcs = ["test_matcher.py"],
+    main = "test_matcher.py",
+    deps = ["@pip//pytest"],
+)

@@ -1,0 +1,23 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
+
+exports_files(["Cargo.toml"])
+
+rust_library(
+    name = "address_matcher",
+    srcs = ["src/lib.rs"],
+    edition = "2021",
+    visibility = ["//visibility:public"],
+)
+
+rust_binary(
+    name = "server",
+    srcs = ["src/main.rs"],
+    edition = "2021",
+    deps = [":address_matcher"],
+    visibility = ["//visibility:public"],
+)
+
+rust_test(
+    name = "address_matcher_test",
+    crate = ":address_matcher",
+)
