@@ -1,0 +1,18 @@
+load("@rules_python//python:defs.bzl", "py_test")
+
+py_test(
+    name = "cross_language",
+    srcs = ["cross_language_test.py"],
+    main = "cross_language_test.py",
+    size = "medium",
+    data = [
+        "//fixtures:correctness",
+        "//services/python:server",
+        "//services/rust:server",
+    ],
+    deps = [
+        "@pip//httpx",
+        "@pip//pytest",
+        "@rules_python//python/runfiles",
+    ],
+)
