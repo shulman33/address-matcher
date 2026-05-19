@@ -1,9 +1,26 @@
-load("@rules_python//python:defs.bzl", "py_binary", "py_test")
+load("@rules_python//python:defs.bzl", "py_binary", "py_library", "py_test")
+
+py_library(
+    name = "models",
+    srcs = ["models.py"],
+    imports = ["."],
+    deps = ["@pip//pydantic"],
+    visibility = ["//visibility:public"],
+)
+
+py_library(
+    name = "matcher",
+    srcs = ["matcher.py"],
+    imports = ["."],
+    deps = [":models"],
+    visibility = ["//visibility:public"],
+)
 
 py_binary(
     name = "server",
     srcs = ["main.py"],
     main = "main.py",
+    imports = ["."],
     visibility = ["//visibility:public"],
 )
 
@@ -11,5 +28,10 @@ py_test(
     name = "matcher_test",
     srcs = ["test_matcher.py"],
     main = "test_matcher.py",
-    deps = ["@pip//pytest"],
+    imports = ["."],
+    deps = [
+        ":matcher",
+        ":models",
+        "@pip//pytest",
+    ],
 )
