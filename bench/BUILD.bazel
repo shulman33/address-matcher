@@ -1,0 +1,16 @@
+load("@rules_python//python:defs.bzl", "py_binary")
+
+# run_bench.sh is invoked directly (./bench/run_bench.sh); it shells out to oha
+# and curl, which are install-time prerequisites, not bazel-managed deps.
+exports_files(["run_bench.sh"])
+
+py_binary(
+    name = "analyze",
+    srcs = ["analyze.py"],
+    main = "analyze.py",
+    deps = [
+        "@pip//matplotlib",
+        "@pip//numpy",
+    ],
+    visibility = ["//visibility:public"],
+)
