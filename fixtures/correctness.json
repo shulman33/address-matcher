@@ -1,0 +1,273 @@
+[
+  {
+    "name": "exact_match_no_unit",
+    "query": "123 Main St, Brooklyn, NY 11201",
+    "candidates": ["123 Main St, Brooklyn, NY 11201"],
+    "expected_best": "123 Main St, Brooklyn, NY 11201",
+    "expected_score": 0.95,
+    "expected_band": "HIGH"
+  },
+  {
+    "name": "exact_match_with_unit",
+    "query": "123 Main St Apt 4, Brooklyn, NY 11201",
+    "candidates": ["123 Main St Apt 4, Brooklyn, NY 11201"],
+    "expected_best": "123 Main St Apt 4, Brooklyn, NY 11201",
+    "expected_score": 1.0,
+    "expected_band": "HIGH"
+  },
+  {
+    "name": "abbreviation_st_to_street",
+    "query": "123 Main St, Brooklyn, NY 11201",
+    "candidates": ["123 Main Street, Brooklyn, NY 11201"],
+    "expected_best": "123 Main Street, Brooklyn, NY 11201",
+    "expected_score": 0.95,
+    "expected_band": "HIGH"
+  },
+  {
+    "name": "abbreviation_ave_to_avenue",
+    "query": "456 Park Ave, Brooklyn, NY 11201",
+    "candidates": ["456 Park Avenue, Brooklyn, NY 11201"],
+    "expected_best": "456 Park Avenue, Brooklyn, NY 11201",
+    "expected_score": 0.95,
+    "expected_band": "HIGH"
+  },
+  {
+    "name": "abbreviation_blvd",
+    "query": "789 Sunset Blvd, Newark, NJ 07102",
+    "candidates": ["789 Sunset Boulevard, Newark, NJ 07102"],
+    "expected_best": "789 Sunset Boulevard, Newark, NJ 07102",
+    "expected_score": 0.95,
+    "expected_band": "HIGH"
+  },
+  {
+    "name": "state_code_vs_full_name_ny",
+    "query": "123 Main St, Brooklyn, NY 11201",
+    "candidates": ["123 Main St, Brooklyn, New York 11201"],
+    "expected_best": "123 Main St, Brooklyn, New York 11201",
+    "expected_score": 0.95,
+    "expected_band": "HIGH"
+  },
+  {
+    "name": "state_code_vs_full_name_nj",
+    "query": "100 Market St, Newark, NJ 07102",
+    "candidates": ["100 Market St, Newark, New Jersey 07102"],
+    "expected_best": "100 Market St, Newark, New Jersey 07102",
+    "expected_score": 0.95,
+    "expected_band": "HIGH"
+  },
+  {
+    "name": "zip_plus_four",
+    "query": "123 Main St, Brooklyn, NY 11201",
+    "candidates": ["123 Main St, Brooklyn, NY 11201-1234"],
+    "expected_best": "123 Main St, Brooklyn, NY 11201-1234",
+    "expected_score": 0.95,
+    "expected_band": "HIGH"
+  },
+  {
+    "name": "punctuation_period_in_unit",
+    "query": "123 Main St Apt 4, Brooklyn, NY 11201",
+    "candidates": ["123 Main St Apt. 4, Brooklyn, NY 11201"],
+    "expected_best": "123 Main St Apt. 4, Brooklyn, NY 11201",
+    "expected_score": 1.0,
+    "expected_band": "HIGH"
+  },
+  {
+    "name": "whitespace_collapse",
+    "query": "123 Main St, Brooklyn, NY 11201",
+    "candidates": ["123 Main    St,  Brooklyn,  NY 11201"],
+    "expected_best": "123 Main    St,  Brooklyn,  NY 11201",
+    "expected_score": 0.95,
+    "expected_band": "HIGH"
+  },
+  {
+    "name": "missing_unit_on_candidate",
+    "query": "123 Main St Apt 4, Brooklyn, NY 11201",
+    "candidates": ["123 Main St, Brooklyn, NY 11201"],
+    "expected_best": "123 Main St, Brooklyn, NY 11201",
+    "expected_score": 0.95,
+    "expected_band": "HIGH"
+  },
+  {
+    "name": "missing_unit_on_query",
+    "query": "123 Main St, Brooklyn, NY 11201",
+    "candidates": ["123 Main St Apt 4, Brooklyn, NY 11201"],
+    "expected_best": "123 Main St Apt 4, Brooklyn, NY 11201",
+    "expected_score": 0.95,
+    "expected_band": "HIGH"
+  },
+  {
+    "name": "wrong_house_number_medium",
+    "query": "123 Main St, Brooklyn, NY 11201",
+    "candidates": ["456 Main St, Brooklyn, NY 11201"],
+    "expected_best": "456 Main St, Brooklyn, NY 11201",
+    "expected_score": 0.70,
+    "expected_band": "MEDIUM"
+  },
+  {
+    "name": "wrong_street_medium",
+    "query": "123 Main St, Brooklyn, NY 11201",
+    "candidates": ["123 Oak St, Brooklyn, NY 11201"],
+    "expected_best": "123 Oak St, Brooklyn, NY 11201",
+    "expected_score": 0.65,
+    "expected_band": "MEDIUM"
+  },
+  {
+    "name": "wrong_city_medium",
+    "query": "123 Main St, Brooklyn, NY 11201",
+    "candidates": ["123 Main St, Queens, NY 11201"],
+    "expected_best": "123 Main St, Queens, NY 11201",
+    "expected_score": 0.80,
+    "expected_band": "MEDIUM"
+  },
+  {
+    "name": "wrong_zip_medium",
+    "query": "123 Main St, Brooklyn, NY 11201",
+    "candidates": ["123 Main St, Brooklyn, NY 11215"],
+    "expected_best": "123 Main St, Brooklyn, NY 11215",
+    "expected_score": 0.80,
+    "expected_band": "MEDIUM"
+  },
+  {
+    "name": "wrong_state_boundary_high",
+    "query": "100 Main St, Newark, NJ 07102",
+    "candidates": ["100 Main St, Newark, NY 07102"],
+    "expected_best": "100 Main St, Newark, NY 07102",
+    "expected_score": 0.85,
+    "expected_band": "HIGH"
+  },
+  {
+    "name": "same_street_wrong_everything_else_low",
+    "query": "123 Main St, Brooklyn, NY 11201",
+    "candidates": ["999 Main St, Newark, NJ 07102"],
+    "expected_best": "999 Main St, Newark, NJ 07102",
+    "expected_score": 0.30,
+    "expected_band": "LOW"
+  },
+  {
+    "name": "completely_unrelated_low",
+    "query": "123 Main St, Brooklyn, NY 11201",
+    "candidates": ["999 Other Ave, Newark, NJ 07102"],
+    "expected_best": "999 Other Ave, Newark, NJ 07102",
+    "expected_score": 0.0,
+    "expected_band": "LOW"
+  },
+  {
+    "name": "unparseable_query_picks_first",
+    "query": "totally bogus xyz",
+    "candidates": ["123 Main St, Brooklyn, NY 11201", "456 Other Ave, NY 10001"],
+    "expected_best": "123 Main St, Brooklyn, NY 11201",
+    "expected_score": 0.0,
+    "expected_band": "LOW"
+  },
+  {
+    "name": "multiple_candidates_picks_highest",
+    "query": "123 Main St, Brooklyn, NY 11201",
+    "candidates": [
+      "999 Other Ave, Newark, NJ 07102",
+      "456 Main St, Brooklyn, NY 11201",
+      "123 Main St, Brooklyn, NY 11201"
+    ],
+    "expected_best": "123 Main St, Brooklyn, NY 11201",
+    "expected_score": 0.95,
+    "expected_band": "HIGH"
+  },
+  {
+    "name": "tie_break_first_occurrence",
+    "query": "123 Main St, Brooklyn, NY 11201",
+    "candidates": [
+      "123 Main St, Brooklyn, NY 11201",
+      "123 Main Street, Brooklyn, NY 11201"
+    ],
+    "expected_best": "123 Main St, Brooklyn, NY 11201",
+    "expected_score": 0.95,
+    "expected_band": "HIGH"
+  },
+  {
+    "name": "directional_expansion",
+    "query": "100 N Main Ave, Brooklyn, NY 11201",
+    "candidates": ["100 North Main Avenue, Brooklyn, NY 11201"],
+    "expected_best": "100 North Main Avenue, Brooklyn, NY 11201",
+    "expected_score": 0.95,
+    "expected_band": "HIGH"
+  },
+  {
+    "name": "hash_unit_matches_apt",
+    "query": "123 Main St #5, Brooklyn, NY 11201",
+    "candidates": ["123 Main St Apt 5, Brooklyn, NY 11201"],
+    "expected_best": "123 Main St Apt 5, Brooklyn, NY 11201",
+    "expected_score": 1.0,
+    "expected_band": "HIGH"
+  },
+  {
+    "name": "house_number_letter_suffix_matches",
+    "query": "123a Main St, Brooklyn, NY 11201",
+    "candidates": ["123A Main St, Brooklyn, NY 11201"],
+    "expected_best": "123A Main St, Brooklyn, NY 11201",
+    "expected_score": 0.95,
+    "expected_band": "HIGH"
+  },
+  {
+    "name": "house_number_letter_suffix_mismatch",
+    "query": "123a Main St, Brooklyn, NY 11201",
+    "candidates": ["123b Main St, Brooklyn, NY 11201"],
+    "expected_best": "123b Main St, Brooklyn, NY 11201",
+    "expected_score": 0.70,
+    "expected_band": "MEDIUM"
+  },
+  {
+    "name": "state_in_street_name_does_not_steal_state",
+    "query": "100 New York Ave, Brooklyn, NY 11201",
+    "candidates": ["100 New York Avenue, Brooklyn, NY 11201"],
+    "expected_best": "100 New York Avenue, Brooklyn, NY 11201",
+    "expected_score": 0.95,
+    "expected_band": "HIGH"
+  },
+  {
+    "name": "five_digit_in_house_does_not_steal_zip",
+    "query": "12345 Broadway, Brooklyn, NY 11201",
+    "candidates": ["12345 Broadway, Brooklyn, NY 11201"],
+    "expected_best": "12345 Broadway, Brooklyn, NY 11201",
+    "expected_score": 0.95,
+    "expected_band": "HIGH"
+  },
+  {
+    "name": "only_zip_matches_low",
+    "query": "123 Main St, Brooklyn, NY 11201",
+    "candidates": ["999 Other Ave, Queens, NJ 11201"],
+    "expected_best": "999 Other Ave, Queens, NJ 11201",
+    "expected_score": 0.15,
+    "expected_band": "LOW"
+  },
+  {
+    "name": "mixed_case_input",
+    "query": "123 MAIN ST, BROOKLYN, NY 11201",
+    "candidates": ["123 main st, brooklyn, ny 11201"],
+    "expected_best": "123 main st, brooklyn, ny 11201",
+    "expected_score": 0.95,
+    "expected_band": "HIGH"
+  },
+  {
+    "name": "no_comma_query_partial_match",
+    "query": "123 Main St",
+    "candidates": ["123 Main St, Brooklyn, NY 11201"],
+    "expected_best": "123 Main St, Brooklyn, NY 11201",
+    "expected_score": 0.55,
+    "expected_band": "MEDIUM"
+  },
+  {
+    "name": "medium_low_boundary",
+    "query": "123 Main St, Brooklyn, NY 11201",
+    "candidates": ["123 Main St, Other Place"],
+    "expected_best": "123 Main St, Other Place",
+    "expected_score": 0.55,
+    "expected_band": "MEDIUM"
+  },
+  {
+    "name": "nj_two_letter_code",
+    "query": "100 Market St, Newark, NJ 07102",
+    "candidates": ["100 Market St, Newark, NJ 07102"],
+    "expected_best": "100 Market St, Newark, NJ 07102",
+    "expected_score": 0.95,
+    "expected_band": "HIGH"
+  }
+]

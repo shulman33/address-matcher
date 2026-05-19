@@ -1,0 +1,5 @@
+filegroup(
+    name = "correctness",
+    srcs = ["correctness.json"],
+    visibility = ["//visibility:public"],
+)
