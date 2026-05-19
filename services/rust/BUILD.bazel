@@ -20,7 +20,12 @@ rust_binary(
     name = "server",
     srcs = ["src/main.rs"],
     edition = "2021",
-    deps = [":address_matcher"],
+    deps = [
+        ":address_matcher",
+        "@crates//:axum",
+        "@crates//:serde_json",
+        "@crates//:tokio",
+    ],
     visibility = ["//visibility:public"],
 )
 
