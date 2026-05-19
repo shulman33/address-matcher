@@ -21,6 +21,12 @@ py_binary(
     srcs = ["main.py"],
     main = "main.py",
     imports = ["."],
+    deps = [
+        ":matcher",
+        ":models",
+        "@pip//fastapi",
+        "@pip//uvicorn",
+    ],
     visibility = ["//visibility:public"],
 )
 
