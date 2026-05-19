@@ -1,0 +1,30 @@
+services:
+  python:
+    build:
+      context: .
+      dockerfile: services/python/Dockerfile
+    image: address-matcher-python:latest
+    ports:
+      - "8001:8001"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8001/health').read()"
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  rust:
+    build:
+      context: .
+      dockerfile: services/rust/Dockerfile
+    image: address-matcher-rust:latest
+    ports:
+      - "8002:8002"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
