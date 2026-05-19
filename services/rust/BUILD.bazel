@@ -4,9 +4,16 @@ exports_files(["Cargo.toml"])
 
 rust_library(
     name = "address_matcher",
-    srcs = ["src/lib.rs"],
+    srcs = [
+        "src/lib.rs",
+        "src/matcher.rs",
+    ],
     edition = "2021",
     visibility = ["//visibility:public"],
+    deps = [
+        "@crates//:regex",
+        "@crates//:serde",
+    ],
 )
 
 rust_binary(

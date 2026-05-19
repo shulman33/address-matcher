@@ -1,3 +1,3 @@
 fn main() {
-    println!("{}", address_matcher::greet());
+    println!("address-matcher rust server (http layer wired in step 6)");
 }
